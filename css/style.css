@@ -153,6 +153,29 @@ button:focus-visible {
   }
 }
 
+/* Older phones without popover support: show the menu as a row instead of a button */
+@supports not selector(:popover-open) {
+  @media (max-width: 860px) {
+    .site-header {
+      flex-wrap: wrap;
+    }
+    .menu-button {
+      display: none;
+    }
+    .menu {
+      display: flex;
+      gap: 20px;
+      width: 100%;
+      overflow-x: auto;
+    }
+    .menu .link {
+      flex: none;
+      padding: 0;
+      font-size: 15px;
+    }
+  }
+}
+
 /* Calculator */
 .page {
   overflow: visible;
