@@ -1,63 +1,147 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>GPA Calculator</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-</head>
-<body class="bg-[#edeff7] flex flex-col items-center justify-center min-h-screen ">
-    <div class="mt-20 bg-[#606da3] shadow-xl gap-4 rounded-lg flex flex-col p-12 items-center justify-center  w-[390px] sm:w-[400px] " >
-        <h1 class="text-white mb-4 text-3xl font-bold ">GUC GPA Calculator</h1>
-        <div class=" gap-4 flex flex-col ">
-            <h2 class=" text-white font-semibold ">Add Your Courses</h2>
-            <input type="text" id="coursename" placeholder="Cource Name" class="p-1 rounded-md " >
-            <div class="flex flex-row gap-4">
-                <input type="number" id="credits" placeholder="Credit Hours" min="1" step="1" class="flex-1 p-1 rounded-md">
-                <select id="grade" class="flex-1 p-1 rounded-lg" >
-                <option value="">Select Grade</option>
-                <option value="A+">A+</option>
-                <option value="A">A</option>
-                <option value="A-">A-</option>
-                <option value="B+">B+</option>
-                <option value="B">B</option>
-                <option value="B-">B-</option>
-                <option value="C+">C+</option>
-                <option value="C">C</option>
-                <option value="C-">C-</option>
-                <option value="D+">D+</option>
-                <option value="D">D</option>
-                <option value="F">F</option>
-                </select>
+    <meta name="description" content="Add your courses, credit hours and grades to work out your GUC GPA." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap"
+    />
+    <link rel="icon" href="image/favicon.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="image/apple-touch-icon.png" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/nav.js" defer></script>
+    <script src="js/calculator.js" defer></script>
+  </head>
+  <body>
+    <div class="page">
+      <div class="wrap">
+        <!-- Header and menu: keep the same on every page -->
+        <header class="site-header">
+          <a class="link back" href="../GUC-Easy-Way-Out/index.html"
+            ><svg
+              aria-hidden="true"
+              width="20"
+              height="20"
+              viewBox="0 0 20 20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 5l-5 5 5 5"></path></svg
+            >Back</a
+          >
+          <a class="link brand" href="../GUC-Easy-Way-Out/index.html">GUC Easy Way Out</a>
+          <button class="link menu-button" type="button" popovertarget="menu">Menu</button>
+          <nav class="menu" id="menu" aria-label="Main" popover>
+            <a class="link" href="../GUC-Easy-Way-Out/index.html">Home</a>
+            <a class="link" href="../GUC-Easy-Way-Out/guc-handouts.html">Handouts</a>
+            <a class="link" href="index.html" aria-current="page">Calculator</a>
+            <a class="link" href="../GUC-Clubs/index.html">Clubs</a>
+            <a class="link" href="../GUC-Easy-Way-Out/Courses-platform.html">Courses</a>
+            <a class="link" href="../GUC-Easy-Way-Out/about-us.html">About</a>
+          </nav>
+        </header>
+
+        <main>
+          <!-- Calculator -->
+          <div class="calculator">
+            <h1>GPA Calculator</h1>
+
+            <div class="panel">
+              <div class="result" aria-live="polite">
+                <div><strong>Your GPA</strong><span id="summary">Add credits and a grade</span></div>
+                <output id="gpa">N/A</output>
+              </div>
+              <div class="courses">
+                <div class="row labels" aria-hidden="true">
+                  <span>Course</span><span>Credits</span><span>Grade</span>
+                </div>
+                <div id="rows"></div>
+                <div class="actions">
+                  <button type="button" id="add">Add course</button>
+                  <button type="button" id="reset">Reset</button>
+                </div>
+              </div>
             </div>
-            <button id="addcourse" class="bg-[#b9c3ed] rounded-lg p-2 hover:bg-[#d8d4c6] transition duration-300">Add Course</button>
-            <div id="courselist" class="bg-gray-50 rounded-lg">
-                <p>NO courses added</p>
+
+            <p class="note">
+              0.7 is the best grade (A+) and 5.0 is an F.<br />A minor fluctuation is possible.
+            </p>
+          </div>
+
+          <!-- One course row, copied by js/calculator.js -->
+          <template id="row">
+            <div class="row">
+              <input class="name" type="text" placeholder="Course name" aria-label="Course name" />
+              <input
+                class="credits"
+                type="number"
+                min="1"
+                step="1"
+                inputmode="numeric"
+                placeholder="0"
+                aria-label="Credit hours"
+              />
+              <select class="grade" aria-label="Grade">
+                <option value="">–</option>
+                <option>A+</option>
+                <option>A</option>
+                <option>A-</option>
+                <option>B+</option>
+                <option>B</option>
+                <option>B-</option>
+                <option>C+</option>
+                <option>C</option>
+                <option>C-</option>
+                <option>D+</option>
+                <option>D</option>
+                <option>F</option>
+              </select>
+              <button class="remove" type="button" aria-label="Remove course">
+                <svg
+                  aria-hidden="true"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                >
+                  <path d="M5.5 5.5l9 9M14.5 5.5l-9 9"></path>
+                </svg>
+              </button>
             </div>
-            <div class=" item-center justify-center flex flex-row gap-4">
-                <button id="calculategpa" class="flex-1 bg-[#b9c3ed] rounded-lg p-2 hover:bg-[#d8d4c6] transition duration-300">Calculate GPA</button>
-                <button id="reset" class="flex-1 bg-[#b9c3ed] rounded-lg p-2 hover:bg-[#d8d4c6] transition duration-300">Reset</button>
-            </div class=" items-center justify-center ">
-            <p class="font-bold text-2xl text-gray-700">Your GPA: <span id="urgpa" class="text-white">N/A</span></p>
-        </div>
+          </template>
+        </main>
+
+        <!-- Footer: keep the same on every page -->
+        <footer class="site-footer">
+          <div class="footer-row">
+            <span>© 2025 GUC GPA Calculator. Developed by Malak Abdulgawad</span>
+            <span class="footer-links">
+              <a
+                class="link"
+                href="https://www.linkedin.com/in/malak-abdulgawad/"
+                target="_blank"
+                rel="noopener"
+                >LinkedIn</a
+              >
+              <a class="link" href="https://www.instagram.com/_some1.unknown/" target="_blank" rel="noopener"
+                >Instagram</a
+              >
+              <a class="link" href="mailto:malak.abdulgawad1934@gmail.com">Email</a>
+            </span>
+          </div>
+        </footer>
+      </div>
     </div>
-    <p class="mt-10 font-semibold">Disclaimer: Please note that a minor fluctuation is possible.</p>
-    
-    <div class="mt-28 w-screen bg-white bottom-section flex flex-col items-center mt-16">
-            <div class=" flex flex-row  items-center gap-4 mt-3">
-                <a href="https://www.linkedin.com/in/malak-abdulgawad/" target="_blank" class="w-9 h-9 hover:scale-105"> <img src="image\cropped_circle_image.png" >
-                </a>
-                <a href="mailto:malak.abdulgawad1934@gmail.com" target="_blank" class="w-9 h-9 hover:scale-105"> <img src="image\cropped_circle_image (1).png" >
-                </a>
-                <a href="https://www.instagram.com/_some1.unknown/" target="_blank" class="w-9 h-9 hover:scale-105"> <img src="image\insta.png" >
-                </a>
-            </div>
-            <a href="https://www.linkedin.com/in/malak-abdulgawad/" target="_blank" class="text-1xl font-semibold mb-3 mt-2 text-indigo-900 text-center underline"> Developed by Malak Abdulgawad</a>
-            <h2 class=" text-gray-700 text-center" >©2025 GUC GPA Calculator.</h2>
-    </div>
-        
-    
-    <script src="func.js">
-    </script>
-</body>
+  </body>
 </html>
